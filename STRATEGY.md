@@ -22,14 +22,16 @@ Per asset (ETH, SOL, RAY, each quoted in BTC), on every 15-minute candle:
 2. **Hold** — while the close stays above the 96-candle average, do nothing.
    Pullbacks inside the trend are not exits.
 3. **Exit** — sell the whole position when the close falls below the
-   96-candle average. After an exit, wait 16 steps (4 hours) before
+   96-candle average, or when it falls 4.00% below the highest close since
+   entry (a crash guard for a drop faster than the slow average can follow;
+   backtest: adding it changes neither the practice score nor the
+   time-reversed score). After an exit, wait 16 steps (4 hours) before
    re-entering the same asset, so a choppy crossing does not whipsaw the bot.
 4. **End of window** — in the last two steps, close any open position. An
    order decided on the last step never fills.
 
-There is no stop-loss and no take-profit: the moving-average exit is the
-only exit, and it is deliberately slow. No leverage, no shorting, no
-predictions about the final window beyond "trends persist for a day".
+There is no take-profit: the moving-average exit is the main exit, and the
+4% trailing stop is only a guard against a fast crash.
 
 ## Ledger
 
